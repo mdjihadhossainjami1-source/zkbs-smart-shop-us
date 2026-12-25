@@ -1,0 +1,34 @@
+{
+  "can_attach_binary_zip": false,
+  "single_file_only_sufficient": true,
+  "fullstack_needs_extra_files": true,
+  "answer_bn": "আপনি কোনভাবে রান করতে চান তার ওপর এটি নির্ভর করে:\n\n১) শুধু গিটহাব অ্যাপ / GitHub Pages বা ব্রাউজারে চালানোর জন্য: হ্যাঁ, আগের মেসেজের 'single_runnable_file.content' থেকে শুধু ওই একটি 'index.html' ফাইল দিলেই ১০০% কাজ হয়ে যাবে—আর কোনো ফাইলের দরকার নেই, জিপ করারও প্রয়োজন নেই।\n\n২) যদি Node.js + Express + React + Gemini AI ব্যাকএন্ডসহ ফুল-স্ট্যাক হিসেবে চালাতে চান: তাহলে শুধু 'fixed_project_files'-এর কনফিগ ফাইলগুলো যথেষ্ট নয়; আপনার আসল প্রজেক্টের 'server.ts' এবং 'src/' ফোল্ডারের ফাইলগুলোও (যেমন src/main.tsx, src/App.tsx) সাথে রাখতে হবে (যেগুলো আগের মেসেজে দেওয়া ছিল না)।\n\n৩) জিপ ফাইল প্রসঙ্গে: এই চ্যাট থেকে সরাসরি ডাউনলোডযোগ্য .zip বাইনারি ফাইল পাঠানো সম্ভব নয়। তবে নিচে GitHub App দিয়ে এক ফাইলে চালানোর সহজ ধাপ এবং আপনার পিসি/Codespaces-এ ফোল্ডার থেকে .zip বানানোর কমান্ড দেওয়া হলো।",
+  "github_app_single_file_steps_bn": [
+    "১. GitHub Mobile App বা github.com ওপেন করে একটি নতুন Repository তৈরি করুন।",
+    "২. 'Create new file' / '+' বাটনে চাপ দিয়ে ফাইলের নাম দিন 'index.html' ।",
+    "৩. আগের রেসপন্সের 'single_runnable_file.content' অংশের পুরো কোড কপি করে সেখানে পেস্ট করে Commit করুন।",
+    "৪. Repository-র Settings -> Pages-এ গিয়ে Branch হিসেবে 'main' ও Folder হিসেবে '/ (root)' সিলেক্ট করে Save দিন।",
+    "৫. কয়েক সেকেন্ডের মধ্যে GitHub আপনাকে একটি লাইভ লিংক দেবে, যেখান থেকে সরাসরি সাইটটি চালাতে পারবেন।"
+  ],
+  "required_files_by_mode": {
+    "static_github_pages_mode": [
+      "index.html (একটি ফাইলই যথেষ্ট)"
+    ],
+    "fullstack_node_vite_mode": [
+      "index.html",
+      "package.json",
+      "tsconfig.json",
+      ".env.example",
+      ".gitignore",
+      "metadata.json",
+      "README.md",
+      "server.ts (আপনার মূল প্রজেক্ট থেকে)",
+      "src/ ফোল্ডার (আপনার মূল প্রজেক্ট থেকে)"
+    ]
+  },
+  "create_zip_commands": {
+    "mac_linux_codespaces_bash": "mkdir -p zkbs-smart-shop-us && cd zkbs-smart-shop-us && echo 'Place index.html (and server.ts + src/ if fullstack) here' && cd .. && zip -r zkbs-smart-shop-us.zip zkbs-smart-shop-us",
+    "windows_powershell": "Compress-Archive -Path .\\zkbs-smart-shop-us\\* -DestinationPath .\\zkbs-smart-shop-us.zip -Force"
+  },
+  "next_step_offer_bn": "আপনি যদি আপনার মূল প্রজেক্টের 'server.ts' এবং 'src/' ফোল্ডারের কোডগুলো এখানে দেন, তাহলে আমি সেগুলোর মিস্টেকও ঠিক করে আরও আকর্ষণীয় ডিজাইন করে দিতে পারবো।"
+}
