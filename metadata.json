@@ -1,0 +1,6 @@
+{
+  "name": "Fieldwork",
+  "description": "Independent product reviews, price comparisons, and verified partner deals for everyday desk, audio, kitchen, and travel gear.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
